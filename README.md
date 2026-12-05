@@ -24,7 +24,7 @@ npm run demo
 npm start
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3001` (or the port configured by `PORT` in `.env`).
 
 On Windows PowerShell, copy the environment example with:
 

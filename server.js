@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { db, createUser, passwordHash, verifyPassword } from "./src/db.js";
 import { AppError, makeId, makeReference, validateText, validatePositiveInt, calculateRefund, signTicket, verifyTicket } from "./src/domain.js";
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 3001);
 const SECRET = process.env.TICKET_SECRET || "development-only-change-this-secret";
 const PUBLIC_DIR = fileURLToPath(new URL("./public/", import.meta.url));
 const mime = { ".html":"text/html", ".css":"text/css", ".js":"text/javascript", ".svg":"image/svg+xml" };
