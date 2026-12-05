@@ -223,7 +223,11 @@ async function handler(req,res) {
     return json(res,500,{error:{code:"INTERNAL_ERROR",message:"An unexpected server error occurred."}});
   }
 }
-http.createServer(handler).listen(PORT,()=>console.log(`Event platform running at http://localhost:${PORT}`));
+export default handler;
+
+if (!process.env.VERCEL) {
+  http.createServer(handler).listen(PORT,()=>console.log(`Event platform running at http://localhost:${PORT}`));
+}
 
 // Optional local demo accounts; set passwords through environment variables.
 if (process.env.DEMO_PASSWORD) {

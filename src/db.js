@@ -1,8 +1,12 @@
 import { DatabaseSync } from "node:sqlite";
 import { randomBytes, scryptSync } from "node:crypto";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { makeId } from "./domain.js";
 
-export const db = new DatabaseSync(process.env.DB_FILE || "./data.sqlite");
+const dbFile = process.env.DB_FILE ||
+  (process.env.VERCEL ? join(tmpdir(), "korex-data.sqlite") : "./data.sqlite");
+export const db = new DatabaseSync(dbFile);
 db.exec("PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;");
 
 db.exec(`

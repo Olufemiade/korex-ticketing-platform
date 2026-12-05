@@ -75,6 +75,16 @@ npm run benchmark
 
 It compares array `find` with `Map.get` for repeated reference lookups. Exact timings depend on your computer.
 
+## Deploy on Vercel
+
+The repository includes a Vercel serverless entry point and routing configuration. Deploy from the project root with:
+
+```bash
+npx vercel
+```
+
+Set `TICKET_SECRET` to a long random value in the Vercel project environment variables. Native SQLite is stored in the serverless temporary directory by default, so data may not persist across cold starts or instances. For durable production use, replace `src/db.js` with a hosted database.
+
 ## API overview
 
 | Method | Endpoint | Access |
