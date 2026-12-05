@@ -1,0 +1,15 @@
+{
+  "name": "event-ticketing-booking-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack event ticketing capstone built with native Node.js, HTML, CSS, JavaScript and SQLite.",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --experimental-sqlite server.js",
+    "dev": "node --env-file-if-exists=.env --watch --experimental-sqlite server.js",
+    "test": "node --env-file-if-exists=.env --experimental-sqlite --test",
+    "demo": "node --env-file-if-exists=.env --experimental-sqlite scripts/demo.js",
+    "benchmark": "node scripts/benchmark-lookup.js"
+  },
+  "engines": { "node": ">=22.13.0" }
+}

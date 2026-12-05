@@ -1,0 +1,11 @@
+const total=100000, target="booking-99500";
+const records=Array.from({length:total},(_,i)=>({id:`booking-${i}`,value:i}));
+const map=new Map(records.map(x=>[x.id,x]));
+const rounds=1000;
+let start=performance.now();
+for(let i=0;i<rounds;i++) records.find(x=>x.id===target);
+const findTime=performance.now()-start;
+start=performance.now();
+for(let i=0;i<rounds;i++) map.get(target);
+const mapTime=performance.now()-start;
+console.log({records:total,lookups:rounds,arrayFindMs:+findTime.toFixed(2),mapGetMs:+mapTime.toFixed(2),mapFasterBy: +(findTime/Math.max(mapTime,.001)).toFixed(1)+"x"});
